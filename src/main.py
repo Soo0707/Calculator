@@ -1,21 +1,34 @@
 from sklearn.model_selection import train_test_split
-from sklearn.neighbors import KNeighborsClassifier
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 import numpy as np
 
-SAMPLES = 10000
-LOWER_INT_LIMIT = -32768
-UPPER_INT_LIMIT = 32767 + 1 # non-inclusive
+SAMPLES = 10000000
+LOWER_INT_LIMIT = -128
+UPPER_INT_LIMIT = 127
 
 def main():
     evidence, labels = generate_data()
 
-    model = KNeighborsClassifier(n_neighbors = 1)
+    model = KNeighborsRegressor(n_neighbors = 1)
+    model.fit(evidence, labels)
+
+    while True:
+        a = int(input("a? "))
+        b = int(input("b? "))
+        op = operator_to_int(input("operator? "))
+
+        prediction = model.predict(np.array([a, b, op], dtype = int).reshape(1, -1))
+
+        for item in prediction:
+            print(prediction)
 
 def generate_data():
     rng = np.random.default_rng()
     a_list = rng.integers(low = LOWER_INT_LIMIT, high = UPPER_INT_LIMIT, size = SAMPLES)
-    b_list = rng.integers(low = LOWER_INT_LIMIT, high = UPPER_INT_LIMIT, size = SAMPLES)
+    b_list = rng.integers(low = 1, high = UPPER_INT_LIMIT, size = SAMPLES)
     op_list = rng.integers(low = 0, high = 4, size = SAMPLES)
 
     evidence = []
