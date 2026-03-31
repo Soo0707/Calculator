@@ -5,15 +5,29 @@ from sklearn.preprocessing import StandardScaler
 
 import numpy as np
 
-SAMPLES = 10000000
+SAMPLES = 1000000
 LOWER_INT_LIMIT = -128
 UPPER_INT_LIMIT = 127
+TRAIN_SPLIT = 0.4
 
 def main():
     evidence, labels = generate_data()
 
+    train_evidence, test_evidence, train_labels, test_labels = train_test_split(
+            evidence, labels, test_size = TRAIN_SPLIT
+            )
+
     model = KNeighborsRegressor(n_neighbors = 1)
-    model.fit(evidence, labels)
+    model.fit(train_evidence, train_labels)
+
+    predictions = model.predict(test_evidence)
+    
+    correct_count = 0
+    for prediction, label in zip(predictions, test_labels):
+        if prediction == label:
+            correct_count += 1
+
+    print(f"Accuracy: {correct_count / predictions.size}")
 
     while True:
         a = int(input("a? "))
