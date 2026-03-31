@@ -5,6 +5,7 @@ If you ask the people around me... my friends... my parents... Who builds the be
 I promise... AND I PROMISE, they'll point you to me... I'm the guy... I build calculators...<br>
 and I build THE BEST calculators... I promise you... the best of the best...<br>
 They'll even tell you I'm THE KING... of calculator making... I'm the guy who make calculators... calculate.<br>
+AND I TELL YOU... MY CALCULATORS... they give the best numbers.<br>
 Believe me... i'm the best of the best, in the industry...
 
 # Usage
