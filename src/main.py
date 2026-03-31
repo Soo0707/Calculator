@@ -5,13 +5,13 @@ from sklearn.neighbors import KNeighborsRegressor
 
 import numpy as np
 
-SAMPLES = 1000000
+SAMPLES = 2000000
 LOWER_INT_LIMIT = -128
 UPPER_INT_LIMIT = 127
 TRAIN_SPLIT = 0.2
 
 def main():
-    print("Collecting Vibes")
+    print("AI is collecting nearby vibes")
     evidence, labels = generate_data()
 
     train_evidence, test_evidence, train_labels, test_labels = train_test_split(
@@ -45,13 +45,16 @@ def main():
 def generate_data():
     rng = np.random.default_rng()
     a_list = rng.integers(low = LOWER_INT_LIMIT, high = UPPER_INT_LIMIT, size = SAMPLES)
-    b_list = rng.integers(low = 1, high = UPPER_INT_LIMIT + 1, size = SAMPLES) # non-inclusive max
+    b_list = rng.integers(low = LOWER_INT_LIMIT, high = UPPER_INT_LIMIT + 1, size = SAMPLES) # non-inclusive max
     op_list = rng.integers(low = 0, high = 4, size = SAMPLES)
 
     evidence = []
     labels = []
 
     for a, b, op in zip(a_list, b_list, op_list):
+        if op == 3 and b == 0:
+            continue
+
         evidence.append(np.array([a, b, op], dtype = int))
         labels.append(evaluate_result(a, b, op))
 
