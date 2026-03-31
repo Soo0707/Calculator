@@ -1,6 +1,12 @@
 # Calculator
 An AI powered calculator built for the modern times. Perfect for maximising shareholder value!
 
+If you ask the people around me... my friends... my parents... Who builds the best calculators?<br>
+I promise... AND I PROMISE, they'll point you to me... I'm the guy... I build calculators...<br>
+and I build THE BEST calculators... I promise you... the best of the best...<br>
+They'll even tell you I'm THE KING... of calculator making... I'm the guy who make calculators... calculate.<br>
+Believe me... i'm the best of the best in the industry...
+
 # Usage
 1. Run the program
 1. Fill in the prompts accordingly
